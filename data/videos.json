@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-04T07:54:27.623Z",
+  "updatedAt": "2026-12-04T20:48:27.454Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1962249,
+    "totalViews": 1962317,
     "subscribersText": "2,71 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1811,
-      "checkedAt": "2026-12-04T07:54:27.433Z"
+      "followers": 1816,
+      "checkedAt": "2026-12-04T20:48:27.220Z"
     },
     "instagram": {
       "followers": 2173,
@@ -18,10 +18,18 @@
   },
   "latest": [
     {
+      "id": "fpdu2QaADm4",
+      "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
+      "published": "2026-12-04T14:36:01+00:00",
+      "views": 1027,
+      "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
+      "exact": true
+    },
+    {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
       "published": "2026-11-28T15:39:19+00:00",
-      "views": 11266,
+      "views": 11267,
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾",
       "exact": true
     },
@@ -61,7 +69,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 22994,
+      "views": 22995,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     },
@@ -71,14 +79,6 @@
       "published": "2026-11-06T16:04:01+00:00",
       "views": 1278,
       "description": "¿DE QUÉ EQUIPO SOIS? 🟥🟦",
-      "exact": true
-    },
-    {
-      "id": "JaMkAMIxLyY",
-      "title": "ESTE MONSTRUO SOLO PUEDES VERLO CON LA CÁMARA 📷",
-      "published": "2026-11-02T11:58:19+00:00",
-      "views": 1813,
-      "description": "Quería subir el video para Halloween pero se me pasó 🎃",
       "exact": true
     }
   ],
@@ -546,7 +546,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 22994,
+      "views": 22995,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -586,10 +586,18 @@
     "BQ0yiEOkUjE": {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
-      "views": 11266,
+      "views": 11267,
       "exact": true,
       "published": "2026-11-28T15:39:19+00:00",
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾"
+    },
+    "fpdu2QaADm4": {
+      "id": "fpdu2QaADm4",
+      "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
+      "views": 1027,
+      "exact": true,
+      "published": "2026-12-04T14:36:01+00:00",
+      "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
     }
   }
 }
