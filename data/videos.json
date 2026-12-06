@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-06T07:28:37.850Z",
+  "updatedAt": "2026-12-06T20:28:54.614Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1965590,
+    "totalViews": 1966235,
     "subscribersText": "2,71 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1831,
-      "checkedAt": "2026-12-06T07:28:36.969Z"
+      "followers": 1834,
+      "checkedAt": "2026-12-06T20:28:54.155Z"
     },
     "instagram": {
       "followers": 2173,
@@ -21,7 +21,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 3508,
+      "views": 4202,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -37,7 +37,7 @@
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
       "published": "2026-11-23T15:10:53+00:00",
-      "views": 14715,
+      "views": 14719,
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫",
       "exact": true
     },
@@ -69,7 +69,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23006,
+      "views": 23007,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     },
@@ -474,8 +474,8 @@
     "HHQDOQueFPw": {
       "id": "HHQDOQueFPw",
       "title": "ZOMBIES TSUNAMI EN 3D",
-      "views": 3601,
-      "exact": true,
+      "views": 3700,
+      "exact": false,
       "published": "2026-10-14T13:17:08+00:00",
       "description": "Decidme que juego queréis que haga en 3D 🧟"
     },
@@ -546,7 +546,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23006,
+      "views": 23007,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -578,7 +578,7 @@
     "aksNVOjsXbU": {
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
-      "views": 14715,
+      "views": 14719,
       "exact": true,
       "published": "2026-11-23T15:10:53+00:00",
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫"
@@ -594,7 +594,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 3508,
+      "views": 4202,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
