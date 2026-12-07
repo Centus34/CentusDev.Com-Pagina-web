@@ -59,7 +59,20 @@
     panel.className = "game-panel";
     wrapper.append(panel);
 
-    const input = { left: false, right: false };
+    // Cada fuente de control guarda su propio estado; el giro final es la suma.
+    // Así mover el ratón por encima del lienzo no anula la tecla que se mantiene pulsada.
+    const input = {
+      keys: { left: false, right: false },
+      buttons: { left: false, right: false },
+      touch: { left: false, right: false }
+    };
+    const holding = (dir) => input.keys[dir] || input.buttons[dir] || input.touch[dir];
+    const releaseAll = () => {
+      Object.values(input).forEach((source) => {
+        source.left = false;
+        source.right = false;
+      });
+    };
     let state = "intro";
     let car;
     let checkpoint;
@@ -164,7 +177,7 @@
     function onKey(event) {
       const dir = keyMap[event.code];
       if (dir) {
-        input[dir] = event.type === "keydown";
+        input.keys[dir] = event.type === "keydown";
         event.preventDefault();
         return;
       }
@@ -177,11 +190,11 @@
     function bindHold(element, dir) {
       const down = (event) => {
         event.preventDefault();
-        input[dir] = true;
+        input.buttons[dir] = true;
         element.classList?.add("is-pressed");
       };
       const up = () => {
-        input[dir] = false;
+        input.buttons[dir] = false;
         element.classList?.remove("is-pressed");
       };
       element.addEventListener("pointerdown", down);
@@ -198,14 +211,20 @@
 
     const unbinders = (options.touchButtons || []).map((button) => bindHold(button, button.dataset.steer === "-1" ? "left" : "right"));
 
-    // Tocar la mitad izquierda/derecha del lienzo también gira
+    // Mantener pulsada la mitad izquierda/derecha del lienzo también gira.
+    // Solo cuenta mientras hay un dedo o botón pulsado: pasar el ratón por encima no hace nada.
     function onCanvasPointer(event) {
       if (state !== "play") return;
+      const pressed = event.type !== "pointerup" && event.type !== "pointercancel" && event.buttons > 0;
+      if (!pressed) {
+        input.touch.left = false;
+        input.touch.right = false;
+        return;
+      }
       const rect = canvas.getBoundingClientRect();
       const isLeft = event.clientX - rect.left < rect.width / 2;
-      const pressed = event.type === "pointerdown" || (event.type === "pointermove" && event.buttons);
-      input.left = pressed && isLeft;
-      input.right = pressed && !isLeft;
+      input.touch.left = isLeft;
+      input.touch.right = !isLeft;
     }
 
     canvas.tabIndex = 0;
@@ -214,6 +233,9 @@
     canvas.addEventListener("pointerdown", onCanvasPointer);
     canvas.addEventListener("pointermove", onCanvasPointer);
     canvas.addEventListener("pointerup", onCanvasPointer);
+    canvas.addEventListener("pointercancel", onCanvasPointer);
+    // Si la ventana pierde el foco con una tecla pulsada, no se queda girando para siempre
+    window.addEventListener("blur", releaseAll);
 
     /* ----- Física ----- */
 
@@ -225,7 +247,7 @@
           lose();
         }
 
-        const steer = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+        const steer = (holding("right") ? 1 : 0) - (holding("left") ? 1 : 0);
         car.speed = Math.min(MAX_SPEED, car.speed + 420 * dt);
         car.angle += steer * 3.3 * dt * Math.min(1, car.speed / 120);
 
@@ -603,6 +625,8 @@
         canvas.removeEventListener("pointerdown", onCanvasPointer);
         canvas.removeEventListener("pointermove", onCanvasPointer);
         canvas.removeEventListener("pointerup", onCanvasPointer);
+        canvas.removeEventListener("pointercancel", onCanvasPointer);
+        window.removeEventListener("blur", releaseAll);
         unbinders.forEach((unbind) => unbind());
         panel.remove();
       }

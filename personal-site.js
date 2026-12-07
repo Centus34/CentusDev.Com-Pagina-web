@@ -15,7 +15,7 @@ const VIDEO_SOURCES = [
 // Respaldo mínimo por si no se puede cargar ningún JSON (p. ej. abriendo el archivo en local).
 const FALLBACK_VIDEOS = {
   channel: { totalViews: 1540061, subscribersText: "1,59 K" },
-  socials: { tiktok: { followers: 1058 }, instagram: { followers: 1772 } },
+  socials: { tiktok: { followers: 1058 }, instagram: { followers: 3400 } },
   latest: [
     { id: "vhIYaLjqqa4", title: "¿LOS COCHES DEL GTA 6 VUELCAN?", published: "2026-09-15T11:45:53+00:00", views: 20324 },
     { id: "-XdnIwE7FO4", title: "COMO FUNCIONAN LAS CÁMARAS EN VIDEOJUEGOS 📸", published: "2026-09-12T16:06:24+00:00", views: 21550 },
@@ -106,31 +106,6 @@ function setupHeader() {
     const section = document.getElementById(id);
     if (section) observer.observe(section);
   });
-}
-
-/* ===== Aparición al hacer scroll ===== */
-
-let revealObserver = null;
-
-function setupReveal(scope = document) {
-  const targets = $$(".reveal:not(.is-visible)", scope);
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    targets.forEach((target) => target.classList.add("is-visible"));
-    return;
-  }
-
-  revealObserver ||= new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const siblings = $$(".reveal", entry.target.parentElement);
-      const index = Math.max(0, siblings.indexOf(entry.target));
-      entry.target.style.transitionDelay = `${Math.min(index, 4) * 70}ms`;
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-  targets.forEach((target) => revealObserver.observe(target));
 }
 
 /* ===== Lente de rayos X sobre el avatar ===== */
@@ -277,12 +252,14 @@ function renderVideos(data) {
 
   rail.innerHTML = latest.map((video, index) => {
     const isNew = Date.now() - new Date(video.published) < 7 * 86400000;
-    const views = video.views ? ` · ${compact.format(video.views)} visual.` : "";
+    const views = video.views ? ` · ${compact.format(video.views)} visualizaciones` : "";
     return `
-      <button class="video-card reveal" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}" data-hitbox="Short ${index + 1}">
-        <img src="${thumb(video.id)}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
-        ${isNew ? '<span class="video-card-new">NUEVO</span>' : ""}
-        <span class="video-card-play" aria-hidden="true">▶</span>
+      <button class="video-card" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}" data-hitbox="Short ${index + 1}">
+        <span class="video-card-thumb">
+          <img src="${thumb(video.id)}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
+          ${isNew ? '<span class="video-card-new">Nuevo</span>' : ""}
+          <span class="video-card-play" aria-hidden="true">▶</span>
+        </span>
         <span class="video-card-body">
           <span class="video-card-title">${escapeHtml(video.title)}</span>
           <span class="video-card-meta">${timeAgo(video.published)}${views}</span>
@@ -313,7 +290,12 @@ function renderVideos(data) {
 
   renderStats(data);
 
-  setupReveal(rail);
+  if (latest.length) {
+    HOOKS.splice(0, HOOKS.length, ...latest.map((video) => ({ text: video.title, id: video.id })));
+    $("#hookText").textContent = HOOKS[0].text;
+    $("#hookCard").href = `https://www.youtube.com/shorts/${HOOKS[0].id}`;
+  }
+
 }
 
 // "1,59 K" (texto de YouTube) -> 1590
@@ -331,7 +313,7 @@ function renderStats(data) {
     if (element && value) element.textContent = value;
   };
 
-  if (data.channel?.totalViews) setText("#statViews", `+${compact.format(data.channel.totalViews)}`);
+  if (data.channel?.totalViews) setText("#statViews", compact.format(data.channel.totalViews));
   if (data.top?.[0]) setText("#statTop", compact.format(data.top[0].views));
 
   const followers = {
@@ -591,7 +573,7 @@ function setupSecretGame(debug) {
     if (!loading) {
       loading = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "centus-game.js?v=12";
+        script.src = "centus-game.js?v=13";
         script.onload = () => resolve(window.CentusGame);
         script.onerror = reject;
         document.head.append(script);
@@ -624,7 +606,6 @@ function setupSecretGame(debug) {
 function init() {
   $("#year").textContent = new Date().getFullYear();
   setupHeader();
-  setupReveal();
   setupThumbFallbacks();
   setupXray();
   setupHooks();
