@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-07T08:05:12.476Z",
+  "updatedAt": "2026-12-08T01:58:06.387Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1966235,
+    "totalViews": 1967255,
     "subscribersText": "2,71 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1833,
-      "checkedAt": "2026-12-07T08:05:11.939Z"
+      "followers": 1838,
+      "checkedAt": "2026-12-08T01:58:06.196Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-07T08:05:12.476Z"
+      "checkedAt": "2026-12-08T01:58:06.387Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4569,
+      "views": 4692,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -30,7 +30,7 @@
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
       "published": "2026-11-28T15:39:19+00:00",
-      "views": 11279,
+      "views": 11284,
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾",
       "exact": true
     },
@@ -38,7 +38,7 @@
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
       "published": "2026-11-23T15:10:53+00:00",
-      "views": 14721,
+      "views": 14723,
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫",
       "exact": true
     },
@@ -46,7 +46,7 @@
       "id": "BAmwwzXbFU8",
       "title": "MI PRIMERA BATALLA CON MIS SEGUIDORES",
       "published": "2026-11-20T17:56:24+00:00",
-      "views": 1149,
+      "views": 1150,
       "description": "¿Ganaste o perdiste? 😞",
       "exact": true
     },
@@ -54,7 +54,7 @@
       "id": "rKDcmwlc6C4",
       "title": "ESTE ENEMIGO DEBERÍA MOVERSE",
       "published": "2026-11-18T18:33:39+00:00",
-      "views": 2696,
+      "views": 2697,
       "description": "¿Sabes dónde se suele usar TCP? 🤔",
       "exact": true
     },
@@ -62,7 +62,7 @@
       "id": "1N4ejugN8w0",
       "title": "ESTÁ PUERTA NO LLEVA A UN TÚNEL",
       "published": "2026-11-13T14:43:52+00:00",
-      "views": 2170,
+      "views": 2171,
       "description": "¿Sabes en qué juegos se usa esta técnica? 🎮",
       "exact": true
     },
@@ -70,7 +70,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23007,
+      "views": 23016,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     },
@@ -78,7 +78,7 @@
       "id": "PthuIAWdXuk",
       "title": "ENFRENTO A MIS SEGUIDORES EN MI VIDEOJUEGO",
       "published": "2026-11-06T16:04:01+00:00",
-      "views": 1280,
+      "views": 1281,
       "description": "¿DE QUÉ EQUIPO SOIS? 🟥🟦",
       "exact": true
     }
@@ -102,7 +102,7 @@
     {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95313
+      "views": 95317
     }
   ],
   "archive": {
@@ -475,7 +475,7 @@
     "HHQDOQueFPw": {
       "id": "HHQDOQueFPw",
       "title": "ZOMBIES TSUNAMI EN 3D",
-      "views": 3700,
+      "views": 3800,
       "exact": false,
       "published": "2026-10-14T13:17:08+00:00",
       "description": "Decidme que juego queréis que haga en 3D 🧟"
@@ -483,7 +483,7 @@
     "90dsM5FRe4I": {
       "id": "90dsM5FRe4I",
       "title": "DORMÍ SOLO 1 HORA Y MEDIA 😵‍💫",
-      "views": 1462,
+      "views": 1463,
       "exact": true,
       "published": "2026-10-18T12:13:57+00:00",
       "description": "Que se repita muchas veces más 🙌"
@@ -491,7 +491,7 @@
     "XVrZlGTIlZ4": {
       "id": "XVrZlGTIlZ4",
       "title": "ESTE PERSONAJE NO TIENE ESQUELETO 💀",
-      "views": 1862,
+      "views": 1863,
       "exact": true,
       "published": "2026-10-20T15:06:37+00:00",
       "description": "Sígueme si quieres ver más trucos como este 😁🌹"
@@ -499,7 +499,7 @@
     "MLlhp5kr81E": {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95313,
+      "views": 95317,
       "exact": true,
       "published": "2026-10-22T16:47:36+00:00",
       "description": "Sígueme para ver más videos como este ;)"
@@ -507,7 +507,7 @@
     "K5LzxIyBWWI": {
       "id": "K5LzxIyBWWI",
       "title": "HICE EL FRUIT NINJA EN 3D",
-      "views": 2669,
+      "views": 2670,
       "exact": true,
       "published": "2026-10-25T12:49:44+00:00",
       "description": "¿Que juego hago en 3D en el siguiente vídeo? 🤨"
@@ -515,7 +515,7 @@
     "U46FC-ckyYc": {
       "id": "U46FC-ckyYc",
       "title": "EL ANGRY BIRDS ES UNA BASURA, MEJOR EN 3D 🐥",
-      "views": 5638,
+      "views": 5639,
       "exact": true,
       "published": "2026-10-27T15:43:01+00:00",
       "description": "QUE JUEGO QUERÉIS QUE HAGA EN 3D 🐥"
@@ -523,7 +523,7 @@
     "LnQRnxUf7lg": {
       "id": "LnQRnxUf7lg",
       "title": "ESTOS PÁJAROS NO TIENEN IA",
-      "views": 2289,
+      "views": 2290,
       "exact": true,
       "published": "2026-10-30T12:04:40+00:00",
       "description": "¿EN QUÉ JUEGOS HABÉIS VISTO ESTA TÉCNICA? 🐦"
@@ -531,7 +531,7 @@
     "JaMkAMIxLyY": {
       "id": "JaMkAMIxLyY",
       "title": "ESTE MONSTRUO SOLO PUEDES VERLO CON LA CÁMARA 📷",
-      "views": 1815,
+      "views": 1816,
       "exact": true,
       "published": "2026-11-02T11:58:19+00:00",
       "description": "Quería subir el video para Halloween pero se me pasó 🎃"
@@ -539,7 +539,7 @@
     "PthuIAWdXuk": {
       "id": "PthuIAWdXuk",
       "title": "ENFRENTO A MIS SEGUIDORES EN MI VIDEOJUEGO",
-      "views": 1280,
+      "views": 1281,
       "exact": true,
       "published": "2026-11-06T16:04:01+00:00",
       "description": "¿DE QUÉ EQUIPO SOIS? 🟥🟦"
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23007,
+      "views": 23016,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -555,7 +555,7 @@
     "1N4ejugN8w0": {
       "id": "1N4ejugN8w0",
       "title": "ESTÁ PUERTA NO LLEVA A UN TÚNEL",
-      "views": 2170,
+      "views": 2171,
       "exact": true,
       "published": "2026-11-13T14:43:52+00:00",
       "description": "¿Sabes en qué juegos se usa esta técnica? 🎮"
@@ -563,7 +563,7 @@
     "rKDcmwlc6C4": {
       "id": "rKDcmwlc6C4",
       "title": "ESTE ENEMIGO DEBERÍA MOVERSE",
-      "views": 2696,
+      "views": 2697,
       "exact": true,
       "published": "2026-11-18T18:33:39+00:00",
       "description": "¿Sabes dónde se suele usar TCP? 🤔"
@@ -571,7 +571,7 @@
     "BAmwwzXbFU8": {
       "id": "BAmwwzXbFU8",
       "title": "MI PRIMERA BATALLA CON MIS SEGUIDORES",
-      "views": 1149,
+      "views": 1150,
       "exact": true,
       "published": "2026-11-20T17:56:24+00:00",
       "description": "¿Ganaste o perdiste? 😞"
@@ -579,7 +579,7 @@
     "aksNVOjsXbU": {
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
-      "views": 14721,
+      "views": 14723,
       "exact": true,
       "published": "2026-11-23T15:10:53+00:00",
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫"
@@ -587,7 +587,7 @@
     "BQ0yiEOkUjE": {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
-      "views": 11279,
+      "views": 11284,
       "exact": true,
       "published": "2026-11-28T15:39:19+00:00",
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾"
@@ -595,7 +595,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4569,
+      "views": 4692,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
