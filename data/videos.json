@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-08T18:20:53.840Z",
+  "updatedAt": "2026-12-09T11:17:19.223Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1967368,
+    "totalViews": 1967501,
     "subscribersText": "2,71 K"
   },
   "socials": {
     "tiktok": {
       "followers": 1839,
-      "checkedAt": "2026-12-08T18:20:53.580Z"
+      "checkedAt": "2026-12-09T11:17:18.815Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-08T18:20:53.840Z"
+      "checkedAt": "2026-12-09T11:17:19.223Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4716,
+      "views": 4719,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -30,7 +30,7 @@
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
       "published": "2026-11-28T15:39:19+00:00",
-      "views": 11286,
+      "views": 11287,
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾",
       "exact": true
     },
@@ -70,7 +70,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23021,
+      "views": 23024,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     },
@@ -78,7 +78,7 @@
       "id": "PthuIAWdXuk",
       "title": "ENFRENTO A MIS SEGUIDORES EN MI VIDEOJUEGO",
       "published": "2026-11-06T16:04:01+00:00",
-      "views": 1281,
+      "views": 1282,
       "description": "¿DE QUÉ EQUIPO SOIS? 🟥🟦",
       "exact": true
     }
@@ -531,7 +531,7 @@
     "JaMkAMIxLyY": {
       "id": "JaMkAMIxLyY",
       "title": "ESTE MONSTRUO SOLO PUEDES VERLO CON LA CÁMARA 📷",
-      "views": 1816,
+      "views": 1817,
       "exact": true,
       "published": "2026-11-02T11:58:19+00:00",
       "description": "Quería subir el video para Halloween pero se me pasó 🎃"
@@ -539,7 +539,7 @@
     "PthuIAWdXuk": {
       "id": "PthuIAWdXuk",
       "title": "ENFRENTO A MIS SEGUIDORES EN MI VIDEOJUEGO",
-      "views": 1281,
+      "views": 1282,
       "exact": true,
       "published": "2026-11-06T16:04:01+00:00",
       "description": "¿DE QUÉ EQUIPO SOIS? 🟥🟦"
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23021,
+      "views": 23024,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -587,7 +587,7 @@
     "BQ0yiEOkUjE": {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
-      "views": 11286,
+      "views": 11287,
       "exact": true,
       "published": "2026-11-28T15:39:19+00:00",
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾"
@@ -595,7 +595,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4716,
+      "views": 4719,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
