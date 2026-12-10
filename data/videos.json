@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-09T11:17:19.223Z",
+  "updatedAt": "2026-12-10T02:58:58.927Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1967501,
+    "totalViews": 1967529,
     "subscribersText": "2,71 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1839,
-      "checkedAt": "2026-12-09T11:17:18.815Z"
+      "followers": 1841,
+      "checkedAt": "2026-12-10T02:58:58.564Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-09T11:17:19.223Z"
+      "checkedAt": "2026-12-10T02:58:58.927Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4719,
+      "views": 4724,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -70,7 +70,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23024,
+      "views": 23035,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     },
@@ -289,7 +289,7 @@
     "UD02lGAWtZo": {
       "id": "UD02lGAWtZo",
       "title": "🌳 NECESITAS ESTÁ OPTIMIZACIÓN PARA TU VIDEOJUEGO 🌳",
-      "views": 8500,
+      "views": 8600,
       "exact": false
     },
     "hBbzJHANDOE": {
@@ -475,7 +475,7 @@
     "HHQDOQueFPw": {
       "id": "HHQDOQueFPw",
       "title": "ZOMBIES TSUNAMI EN 3D",
-      "views": 3800,
+      "views": 3900,
       "exact": false,
       "published": "2026-10-14T13:17:08+00:00",
       "description": "Decidme que juego queréis que haga en 3D 🧟"
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23024,
+      "views": 23035,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -595,7 +595,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4719,
+      "views": 4724,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
