@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-16T08:31:34.180Z",
+  "updatedAt": "2026-12-16T21:01:53.669Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 1978253,
+    "totalViews": 1978295,
     "subscribersText": "2,72 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1855,
-      "checkedAt": "2026-12-16T08:31:33.922Z"
+      "followers": 1857,
+      "checkedAt": "2026-12-16T21:01:53.154Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-16T08:31:34.180Z"
+      "checkedAt": "2026-12-16T21:01:53.668Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
       "published": "2026-12-11T12:46:14+00:00",
-      "views": 10058,
+      "views": 10060,
       "description": "¿Conocías este truco? 😁",
       "exact": true
     },
@@ -30,7 +30,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4760,
+      "views": 4766,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -102,7 +102,7 @@
     {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95330
+      "views": 95331
     }
   ],
   "archive": {
@@ -499,7 +499,7 @@
     "MLlhp5kr81E": {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95330,
+      "views": 95331,
       "exact": true,
       "published": "2026-10-22T16:47:36+00:00",
       "description": "Sígueme para ver más videos como este ;)"
@@ -595,7 +595,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4760,
+      "views": 4766,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
@@ -603,7 +603,7 @@
     "YF8hAFzh6ZQ": {
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
-      "views": 10058,
+      "views": 10060,
       "exact": true,
       "published": "2026-12-11T12:46:14+00:00",
       "description": "¿Conocías este truco? 😁"
