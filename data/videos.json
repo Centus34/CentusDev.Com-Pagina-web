@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:01:53.669Z",
+  "updatedAt": "2026-12-17T05:49:30.509Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
@@ -8,13 +8,13 @@
   },
   "socials": {
     "tiktok": {
-      "followers": 1857,
-      "checkedAt": "2026-12-16T21:01:53.154Z"
+      "followers": 1858,
+      "checkedAt": "2026-12-17T05:49:30.109Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-16T21:01:53.668Z"
+      "checkedAt": "2026-12-17T05:49:30.509Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
       "published": "2026-12-11T12:46:14+00:00",
-      "views": 10060,
+      "views": 10062,
       "description": "¿Conocías este truco? 😁",
       "exact": true
     },
@@ -38,7 +38,7 @@
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
       "published": "2026-11-28T15:39:19+00:00",
-      "views": 11296,
+      "views": 11297,
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾",
       "exact": true
     },
@@ -78,7 +78,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23049,
+      "views": 23050,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     }
@@ -102,7 +102,7 @@
     {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95331
+      "views": 95333
     }
   ],
   "archive": {
@@ -475,7 +475,7 @@
     "HHQDOQueFPw": {
       "id": "HHQDOQueFPw",
       "title": "ZOMBIES TSUNAMI EN 3D",
-      "views": 4200,
+      "views": 4300,
       "exact": false,
       "published": "2026-10-14T13:17:08+00:00",
       "description": "Decidme que juego queréis que haga en 3D 🧟"
@@ -499,7 +499,7 @@
     "MLlhp5kr81E": {
       "id": "MLlhp5kr81E",
       "title": "ESTE AGUJERO ES FALSO 🕳️",
-      "views": 95331,
+      "views": 95333,
       "exact": true,
       "published": "2026-10-22T16:47:36+00:00",
       "description": "Sígueme para ver más videos como este ;)"
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23049,
+      "views": 23050,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -587,7 +587,7 @@
     "BQ0yiEOkUjE": {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
-      "views": 11296,
+      "views": 11297,
       "exact": true,
       "published": "2026-11-28T15:39:19+00:00",
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾"
@@ -603,7 +603,7 @@
     "YF8hAFzh6ZQ": {
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
-      "views": 10060,
+      "views": 10062,
       "exact": true,
       "published": "2026-12-11T12:46:14+00:00",
       "description": "¿Conocías este truco? 😁"
