@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:19:13.767Z",
+  "updatedAt": "2026-12-18T12:41:54.714Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
@@ -8,13 +8,13 @@
   },
   "socials": {
     "tiktok": {
-      "followers": 1864,
-      "checkedAt": "2026-12-18T05:19:13.527Z"
+      "followers": 1865,
+      "checkedAt": "2026-12-18T12:41:54.538Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-18T05:19:13.767Z"
+      "checkedAt": "2026-12-18T12:41:54.714Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
       "published": "2026-12-11T12:46:14+00:00",
-      "views": 10063,
+      "views": 10066,
       "description": "¿Conocías este truco? 😁",
       "exact": true
     },
@@ -30,7 +30,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4767,
+      "views": 4769,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -78,7 +78,7 @@
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
       "published": "2026-11-11T14:10:27+00:00",
-      "views": 23050,
+      "views": 23052,
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️",
       "exact": true
     }
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23050,
+      "views": 23052,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -595,7 +595,7 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4767,
+      "views": 4769,
       "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
@@ -603,7 +603,7 @@
     "YF8hAFzh6ZQ": {
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
-      "views": 10063,
+      "views": 10066,
       "exact": true,
       "published": "2026-12-11T12:46:14+00:00",
       "description": "¿Conocías este truco? 😁"
