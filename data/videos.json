@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:15:37.343Z",
+  "updatedAt": "2026-12-20T04:57:00.724Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
@@ -9,12 +9,12 @@
   "socials": {
     "tiktok": {
       "followers": 1870,
-      "checkedAt": "2026-12-19T21:15:36.570Z"
+      "checkedAt": "2026-12-20T04:57:00.207Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-19T21:15:37.343Z"
+      "checkedAt": "2026-12-20T04:57:00.724Z"
     }
   },
   "latest": [
@@ -475,7 +475,7 @@
     "HHQDOQueFPw": {
       "id": "HHQDOQueFPw",
       "title": "ZOMBIES TSUNAMI EN 3D",
-      "views": 4400,
+      "views": 4500,
       "exact": false,
       "published": "2026-10-14T13:17:08+00:00",
       "description": "Decidme que juego queréis que haga en 3D 🧟"
@@ -611,8 +611,8 @@
     "pgLJOH1HylQ": {
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
-      "views": 17090,
-      "exact": true,
+      "views": 19000,
+      "exact": false,
       "published": "2026-12-18T18:07:45+00:00",
       "description": "¿Lo conocías? 💥"
     }
