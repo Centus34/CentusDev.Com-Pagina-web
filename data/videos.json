@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-22T13:57:47.081Z",
+  "updatedAt": "2026-12-22T23:04:12.796Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 2002898,
+    "totalViews": 2003275,
     "subscribersText": "2,75 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1874,
-      "checkedAt": "2026-12-22T13:57:46.807Z"
+      "followers": 1882,
+      "checkedAt": "2026-12-22T23:04:12.520Z"
     },
     "instagram": {
       "followers": 3400,
       "manual": true,
-      "checkedAt": "2026-12-22T13:57:47.081Z"
+      "checkedAt": "2026-12-22T23:04:12.796Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
       "published": "2026-12-18T18:07:45+00:00",
-      "views": 24339,
+      "views": 24605,
       "description": "¿Lo conocías? 💥",
       "exact": true
     },
@@ -30,7 +30,7 @@
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
       "published": "2026-12-11T12:46:14+00:00",
-      "views": 10083,
+      "views": 10085,
       "description": "¿Conocías este truco? 😁",
       "exact": true
     },
@@ -603,7 +603,7 @@
     "YF8hAFzh6ZQ": {
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
-      "views": 10083,
+      "views": 10085,
       "exact": true,
       "published": "2026-12-11T12:46:14+00:00",
       "description": "¿Conocías este truco? 😁"
@@ -611,7 +611,7 @@
     "pgLJOH1HylQ": {
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
-      "views": 24339,
+      "views": 24605,
       "exact": true,
       "published": "2026-12-18T18:07:45+00:00",
       "description": "¿Lo conocías? 💥"
