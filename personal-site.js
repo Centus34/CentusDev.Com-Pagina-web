@@ -252,7 +252,7 @@ function renderVideos(data) {
 
   rail.innerHTML = latest.map((video, index) => {
     const isNew = Date.now() - new Date(video.published) < 7 * 86400000;
-    const views = video.views ? ` · ${compact.format(video.views)} visualizaciones` : "";
+    const views = video.views ? `, ${compact.format(video.views)} visualizaciones` : "";
     return `
       <button class="video-card" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}" data-hitbox="Short ${index + 1}">
         <span class="video-card-thumb">
@@ -573,7 +573,7 @@ function setupSecretGame(debug) {
     if (!loading) {
       loading = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "centus-game.js?v=15";
+        script.src = "centus-game.js?v=16";
         script.onload = () => resolve(window.CentusGame);
         script.onerror = reject;
         document.head.append(script);

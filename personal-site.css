@@ -4,7 +4,7 @@
    ========================================================= */
 
 :root {
-  --bg: #fffdf6;
+  --bg: #ffffff;
   --white: #ffffff;
   --yellow: #ffec90;
   --brown: #623722;
@@ -14,7 +14,7 @@
   --debug: #22c55e;
 
   --font: "Archivo", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: var(--font);
   --font-data: var(--font);
 
   --max: 1160px;
@@ -301,8 +301,6 @@ main {
   justify-content: space-between;
   gap: 6px 32px;
   margin-bottom: clamp(28px, 4vw, 44px);
-  padding-top: 14px;
-  border-top: 2.5px solid var(--ink);
 }
 
 .section-title h2 {
@@ -332,7 +330,48 @@ main {
   align-items: center;
   width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;
-  padding-top: clamp(28px, 5vw, 64px);
+  position: relative;
+  padding-block: clamp(28px, 5vw, 64px) clamp(48px, 6vw, 84px);
+}
+
+.site-header::before,
+.hero::before,
+.journey::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--brown);
+}
+
+.site-header::before {
+  bottom: -1px;
+  background: var(--yellow);
+}
+
+.hero::before {
+  background: var(--yellow);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.hero .hero-hook,
+.hero .hero-stats,
+.hero .stage-hint {
+  color: var(--brown);
+}
+
+.journey {
+  position: relative;
+  margin-top: clamp(80px, 10vw, 132px);
+  padding-block: clamp(56px, 7vw, 92px);
+}
+
+.journey .section-title h2 {
+  color: var(--yellow);
+}
+
+.journey .section-note {
+  color: var(--white);
 }
 
 .hero-title {
@@ -893,7 +932,7 @@ main {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   /* Línea discontinua que une las partidas: va detrás de las tarjetas y solo asoma en los huecos */
-  background: repeating-linear-gradient(90deg, var(--brown) 0 7px, transparent 7px 13px) 0 54px / 100% 2px no-repeat;
+  background: repeating-linear-gradient(90deg, var(--yellow) 0 7px, transparent 7px 13px) 0 54px / 100% 2px no-repeat;
   background-attachment: local;
   scroll-padding-inline: 4px;
   scrollbar-width: none;
@@ -921,7 +960,6 @@ main {
   scroll-snap-align: start;
   user-select: none;
   cursor: pointer;
-  filter: saturate(0.6) brightness(0.97);
   transition: transform 0.3s var(--ease-out), filter 0.3s, box-shadow 0.3s;
 }
 
@@ -932,7 +970,7 @@ main {
 .slot.is-active {
   filter: none;
   transform: translateY(-4px);
-  box-shadow: 0 0 0 1.5px var(--ink);
+  box-shadow: 0 0 0 3px var(--yellow);
 }
 
 .slot-head {
@@ -986,7 +1024,7 @@ main {
 }
 
 .slot-empty .slot-num::after {
-  content: " · vacía";
+  content: " (vacía)";
 }
 
 .slot-date {
@@ -1051,14 +1089,14 @@ main {
 .slots-progress {
   flex: 1;
   height: 3px;
-  background: var(--rule);
+  background: rgba(255, 236, 144, 0.25);
 }
 
 .slots-progress span {
   display: block;
   height: 100%;
   width: 20%;
-  background: var(--ink);
+  background: var(--yellow);
   transition: width 0.2s;
 }
 

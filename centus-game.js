@@ -436,7 +436,7 @@
         ctx.stroke();
 
         ctx.fillStyle = COLORS.ink;
-        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        ctx.font = "700 11px 'Archivo', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(String(index + 1), cp.x, cp.y + 26 + 12);
         ctx.globalAlpha = 1;
@@ -538,7 +538,7 @@
         ctx.arc(car.x, car.y, CAR_RADIUS + 3, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        ctx.font = "700 11px 'Archivo', sans-serif";
         const label = `SphereCollider r=${CAR_RADIUS}`;
         const width = ctx.measureText(label).width + 10;
         const lx = Math.min(W - width - 8, Math.max(8, car.x - width / 2));
