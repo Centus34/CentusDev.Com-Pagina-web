@@ -14,11 +14,11 @@
   const BEST_KEY = "centus-game-best";
 
   const COLORS = {
-    cream: "#ffffff",
-    paper: "#cfe9fb",
-    yellow: "#ffd62e",
+    cream: "#fffaf0",
+    paper: "#fff5dc",
+    yellow: "#ffec90",
     brown: "#623722",
-    ink: "#1b110c",
+    ink: "#2b170f",
     debug: "#22c55e",
     red: "#e5484d"
   };
@@ -117,7 +117,7 @@
         <p>Recoge los <strong>5 banderines</strong> en menos de ${TIME_LIMIT} segundos. El coche acelera solo: tú solo giras.</p>
         <p class="game-panel-keys"><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> · en móvil, los botones</p>
         ${best ? `<p class="game-panel-best">Tu récord: ${format(best)} s</p>` : ""}
-        <button class="btn" type="button" data-action="start">¡Arrancar!</button>
+        <button class="btn btn-primary" type="button" data-action="start">¡Arrancar!</button>
       `);
     }
 
@@ -141,14 +141,14 @@
         if (state !== "reveal") return;
         state = "won";
         showPanel(`
-          <p class="game-panel-kicker">${format(time)} s${isRecord ? ", ¡nuevo récord!" : ""}</p>
+          <p class="game-panel-kicker">${format(time)} s ${isRecord ? "· ¡nuevo récord!" : ""}</p>
           <h3>Pillado: era una esfera</h3>
           <p>Todo el rato has conducido una bola con un coche pintado encima. Muchos juegos de coches hacen algo parecido, y te lo cuento en un minuto.</p>
-          <p class="game-panel-unlock">Has desbloqueado el <strong>modo debug</strong>: ahora puedes ver las hitboxes de toda la web (tecla <kbd>D</kbd>).</p>
+          <p class="game-panel-unlock">🔓 Has desbloqueado el <strong>modo debug</strong>: ahora puedes ver las hitboxes de toda la web (tecla <kbd>D</kbd>).</p>
           <div class="game-panel-actions">
-            <button class="btn" type="button" data-action="debug">Activar modo debug</button>
-            <a class="btn btn-quiet" href="https://www.youtube.com/shorts/GBgDwVcaLh4" target="_blank" rel="noopener">Ver el vídeo</a>
-            <button class="btn btn-quiet" type="button" data-action="start">Otra vez</button>
+            <button class="btn btn-primary" type="button" data-action="debug">Activar modo debug</button>
+            <a class="btn btn-ghost" href="https://www.youtube.com/shorts/GBgDwVcaLh4" target="_blank" rel="noopener">Ver el vídeo</a>
+            <button class="btn btn-ghost" type="button" data-action="start">Otra vez</button>
           </div>
         `);
       }, reduceMotion ? 200 : 1900);
@@ -160,7 +160,7 @@
         <p class="game-panel-kicker">${checkpoint}/5 banderines</p>
         <h3>¡Se acabó el tiempo!</h3>
         <p>Consejo de dev: suelta el giro antes de llegar. Las esferas derrapan.</p>
-        <button class="btn" type="button" data-action="start">Reintentar</button>
+        <button class="btn btn-primary" type="button" data-action="start">Reintentar</button>
       `);
     }
 
@@ -436,7 +436,7 @@
         ctx.stroke();
 
         ctx.fillStyle = COLORS.ink;
-        ctx.font = "700 11px 'Atkinson Hyperlegible Next', sans-serif";
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
         ctx.fillText(String(index + 1), cp.x, cp.y + 26 + 12);
         ctx.globalAlpha = 1;
@@ -538,7 +538,7 @@
         ctx.arc(car.x, car.y, CAR_RADIUS + 3, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = "700 11px 'Atkinson Hyperlegible Next', sans-serif";
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
         const label = `SphereCollider r=${CAR_RADIUS}`;
         const width = ctx.measureText(label).width + 10;
         const lx = Math.min(W - width - 8, Math.max(8, car.x - width / 2));
@@ -556,7 +556,7 @@
     function drawHud() {
       if (state !== "play" && state !== "reveal") return;
       const remaining = Math.max(0, TIME_LIMIT - elapsed);
-      ctx.font = "400 18px 'Bowlby One', system-ui, sans-serif";
+      ctx.font = "800 20px 'Bricolage Grotesque', system-ui, sans-serif";
       ctx.textAlign = "left";
 
       ctx.fillStyle = COLORS.ink;
