@@ -3,7 +3,6 @@
    ========================================================= */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(pointer: fine)").matches;
 
 // Datos de vídeos: los genera scripts/update-videos.mjs (GitHub Actions, cada 6 h).
 // Se lee primero la copia de GitHub (siempre la más reciente) y la local como respaldo.
@@ -14,8 +13,8 @@ const VIDEO_SOURCES = [
 
 // Respaldo mínimo por si no se puede cargar ningún JSON (p. ej. abriendo el archivo en local).
 const FALLBACK_VIDEOS = {
-  channel: { totalViews: 1540061, subscribersText: "1,59 K" },
-  socials: { tiktok: { followers: 1058 }, instagram: { followers: 3400 } },
+  channel: { totalViews: 1540061, subscribersText: "2,75 K" },
+  socials: { tiktok: { followers: 1882 }, instagram: { followers: 3500 } },
   latest: [
     { id: "vhIYaLjqqa4", title: "¿LOS COCHES DEL GTA 6 VUELCAN?", published: "2026-09-15T11:45:53+00:00", views: 20324 },
     { id: "-XdnIwE7FO4", title: "COMO FUNCIONAN LAS CÁMARAS EN VIDEOJUEGOS 📸", published: "2026-09-12T16:06:24+00:00", views: 21550 },
@@ -30,17 +29,6 @@ const FALLBACK_VIDEOS = {
     { id: "SneNTNXegdU", title: "UNA PILA HA SALVADO TU PARTIDA DE POKEMON 😱", views: 46208 }
   ]
 };
-
-// Preguntas reales de vídeos del canal para la tarjeta del hero.
-const HOOKS = [
-  { text: "¿Por qué los coches de tantos videojuegos son, en realidad, esferas?", id: "GBgDwVcaLh4" },
-  { text: "¿Cómo pudo una pila salvar tu partida de Pokémon?", id: "SneNTNXegdU" },
-  { text: "¿Cómo sabe un juego de carreras en qué posición vas?", id: "Jm5UDzh4qYg" },
-  { text: "¿Por qué te dan si estás escondido?", id: "_7Wrmim4T28" },
-  { text: "¿Cómo sabe el juego que has hecho un combo?", id: "aXBwQrR-WAM" },
-  { text: "¿Cómo vuelven a casa los aldeanos de Minecraft?", id: "lUEYK3jJtSA" },
-  { text: "¿Qué es, de verdad, una hitbox?", id: "M4yzi5K2rMM" }
-];
 
 const compact = new Intl.NumberFormat("es", { notation: "compact", maximumFractionDigits: 1 });
 const relative = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
@@ -68,139 +56,94 @@ function escapeHtml(text = "") {
   return text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
 }
 
-/* ===== Cabecera y navegación ===== */
+/* ===== Avatar por capas ===== */
 
-function setupHeader() {
-  const header = $(".site-header");
-  const toggle = $(".menu-toggle");
-
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  const closeMenu = () => {
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
-  };
-
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    document.body.classList.toggle("menu-open", open);
-  });
-
-  $$(".site-nav a").forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
-
-  // Marca en el menú la sección visible
-  const links = new Map($$(".site-nav a:not(.nav-cta)").map((link) => [link.hash.slice(1), link]));
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const link = links.get(entry.target.id);
-      if (link) link.classList.toggle("is-active", entry.isIntersecting);
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((_, id) => {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-}
-
-/* ===== Lente de rayos X sobre el avatar ===== */
-
-function setupXray() {
-  const stage = $("#xrayStage");
-  const frame = $(".stage-frame", stage);
-  if (!frame) return;
-
-  const state = { x: 0.5, y: 0.34, r: 0, tx: 0.5, ty: 0.34, tr: 0, hover: false, visible: true, t: 0 };
+function setupCapas() {
+  const capas = $("#capas");
+  const range = $("#palanca");
+  const set = (value) => capas.style.setProperty("--p", value);
   let raf = 0;
 
-  const setTarget = (event) => {
-    const rect = frame.getBoundingClientRect();
-    state.tx = (event.clientX - rect.left) / rect.width;
-    state.ty = (event.clientY - rect.top) / rect.height;
+  const moveTo = (target, duration) => {
+    cancelAnimationFrame(raf);
+    const from = range.value / 100;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const value = from + (target - from) * (1 - (1 - t) ** 3);
+      range.value = value * 100;
+      set(value);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
   };
 
-  frame.addEventListener("pointerenter", (event) => {
-    state.hover = true;
-    stage.classList.add("has-interacted");
-    setTarget(event);
+  range.addEventListener("input", () => {
+    cancelAnimationFrame(raf);
+    window.clearTimeout(intro);
+    set(range.value / 100);
   });
-  frame.addEventListener("pointermove", setTarget);
-  frame.addEventListener("pointerdown", (event) => {
-    state.hover = true;
-    stage.classList.add("has-interacted");
-    setTarget(event);
-  });
-  frame.addEventListener("pointerleave", () => { state.hover = false; });
+  $(".capas-3d").addEventListener("click", () => moveTo(range.value > 50 ? 0 : 1, reduceMotion ? 1 : 600));
 
-  new IntersectionObserver(([entry]) => {
-    state.visible = entry.isIntersecting;
-    if (state.visible && !raf) raf = requestAnimationFrame(tick);
-  }).observe(frame);
-
-  function tick(time) {
-    raf = 0;
-    if (!state.visible) return;
-
-    const size = frame.clientWidth;
-    if (!state.hover) {
-      // Paseo automático de la lente para invitar a interactuar
-      state.t = time / 1000;
-      if (reduceMotion) {
-        state.tx = 0.48;
-        state.ty = 0.38;
-      } else {
-        state.tx = 0.5 + Math.sin(state.t * 0.55) * 0.26;
-        state.ty = 0.42 + Math.sin(state.t * 0.9 + 1) * 0.2;
-      }
-      state.tr = size * 0.19;
-    } else {
-      state.tr = size * 0.24;
-    }
-
-    const ease = reduceMotion ? 1 : 0.14;
-    state.x += (state.tx - state.x) * ease;
-    state.y += (state.ty - state.y) * ease;
-    state.r += (state.tr - state.r) * 0.1;
-
-    frame.style.setProperty("--x", `${(state.x * 100).toFixed(2)}%`);
-    frame.style.setProperty("--y", `${(state.y * 100).toFixed(2)}%`);
-    frame.style.setProperty("--r", `${state.r.toFixed(1)}px`);
-
-    raf = requestAnimationFrame(tick);
-  }
-
-  raf = requestAnimationFrame(tick);
+  let intro = 0;
+  if (reduceMotion) return;
+  range.value = 100;
+  set(1);
+  intro = window.setTimeout(() => moveTo(0, 700), 900);
 }
 
-/* ===== Tarjeta de preguntas rotativa ===== */
+/* ===== Parallax de los juegos ===== */
 
-function setupHooks() {
-  const card = $("#hookCard");
-  const text = $("#hookText");
-  if (!card || reduceMotion) return;
+function setupParallax() {
+  if (reduceMotion) return;
+  const shots = $$(".game-shot");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    shots.forEach((shot) => {
+      const rect = shot.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const offset = (rect.top + rect.height / 2) / window.innerHeight - 0.5;
+      const y = Math.max(-5.5, Math.min(5.5, -offset * 11));
+      shot.style.setProperty("--y", `${y.toFixed(2)}%`);
+    });
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
+}
 
-  let index = 0;
-  let paused = false;
-  card.addEventListener("mouseenter", () => { paused = true; });
-  card.addEventListener("mouseleave", () => { paused = false; });
-  card.addEventListener("focus", () => { paused = true; });
-  card.addEventListener("blur", () => { paused = false; });
+/* ===== Nivel de detalle ===== */
 
-  window.setInterval(() => {
-    if (paused || document.hidden) return;
-    index = (index + 1) % HOOKS.length;
-    text.classList.add("is-swapping");
-    window.setTimeout(() => {
-      text.textContent = HOOKS[index].text;
-      card.href = `https://www.youtube.com/shorts/${HOOKS[index].id}`;
-      text.classList.remove("is-swapping");
-    }, 300);
-  }, 4200);
+const LODS = [
+  { pixels: 640, size: 100, text: "De cerca se dibuja todo." },
+  { pixels: 96, size: 78, text: "Un poco más lejos ya sobran detalles." },
+  { pixels: 48, size: 56, text: "Aquí el juego ya te está colando una versión barata." },
+  { pixels: 24, size: 34, text: "Con 24 píxeles de lado todavía me reconoces." },
+  { pixels: 10, size: 14, text: "Y a esta distancia, ¿quién se va a fijar?" }
+];
+
+function setupLod() {
+  const canvas = $("#lodCanvas");
+  const range = $("#lodRange");
+  const ctx = canvas.getContext("2d");
+  const image = new Image();
+
+  const draw = () => {
+    const { pixels, size, text } = LODS[range.value];
+    canvas.width = canvas.height = pixels;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image, 0, 0, pixels, pixels);
+    canvas.style.width = `${size}%`;
+    $("#lodText").textContent = text;
+  };
+  image.onload = draw;
+  image.src = "images/avatar/entero.webp";
+  range.addEventListener("input", draw);
 }
 
 /* ===== Vídeos (se actualizan solos) ===== */
@@ -246,56 +189,38 @@ function setupThumbFallbacks(scope = document) {
   });
 }
 
+const cleanTitle = (title) => escapeHtml(title.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").trim());
+
 function renderVideos(data) {
   const rail = $("#videoRail");
   const latest = data.latest.slice(0, 5);
 
   rail.innerHTML = latest.map((video, index) => {
-    const isNew = Date.now() - new Date(video.published) < 7 * 86400000;
-    const views = video.views ? ` · ${compact.format(video.views)} visualizaciones` : "";
+    const views = video.views ? `, ${compact.format(video.views)} visualizaciones` : "";
     return `
-      <button class="video-card" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}" data-hitbox="Short ${index + 1}">
-        <span class="video-card-thumb">
-          <img src="${thumb(video.id)}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
-          ${isNew ? '<span class="video-card-new">Nuevo</span>' : ""}
-          <span class="video-card-play" aria-hidden="true">▶</span>
-        </span>
-        <span class="video-card-body">
-          <span class="video-card-title">${escapeHtml(video.title)}</span>
-          <span class="video-card-meta">${timeAgo(video.published)}${views}</span>
-        </span>
-        <span class="video-card-hitbox" aria-hidden="true"></span>
+      <button class="video-card" type="button" data-video="${escapeHtml(video.id)}" data-title="${cleanTitle(video.title)}" data-hitbox="Short ${index + 1}">
+        <img src="${thumb(video.id)}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
+        <span class="video-card-title">${cleanTitle(video.title)}</span>
+        <span class="video-card-meta">${timeAgo(video.published)}${views}</span>
       </button>`;
   }).join("");
 
   setupThumbFallbacks(rail);
 
-  // Etiqueta de tamaño en la "hitbox" de cada tarjeta
-  const sizeObserver = new ResizeObserver((entries) => {
-    entries.forEach((entry) => {
-      const box = $(".video-card-hitbox", entry.target);
-      if (box) box.dataset.size = `${Math.round(entry.contentRect.width)}×${Math.round(entry.contentRect.height)}`;
-    });
-  });
-  $$(".video-card", rail).forEach((card) => sizeObserver.observe(card));
-
-  $("#recordsList").innerHTML = (data.top || []).slice(0, 4).map((video, index) => `
+  const top = (data.top || []).slice(0, 4);
+  $("#recordsList").innerHTML = top.map((video) => `
     <li>
-      <button class="record" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}">
-        <span class="record-rank">${index + 1}º</span>
-        <span class="record-title">${escapeHtml(video.title)}</span>
-        <span class="record-views">${compact.format(video.views)}</span>
+      <button class="record" type="button" data-video="${escapeHtml(video.id)}" data-title="${cleanTitle(video.title)}">
+        <span class="record-title">${cleanTitle(video.title)}</span>
+        <span class="record-bar" style="--w:${(video.views / top[0].views * 100).toFixed(1)}%"><b>${compact.format(video.views)}</b></span>
       </button>
     </li>`).join("");
 
   renderStats(data);
 
-  if (latest.length) {
-    HOOKS.splice(0, HOOKS.length, ...latest.map((video) => ({ text: video.title, id: video.id })));
-    $("#hookText").textContent = HOOKS[0].text;
-    $("#hookCard").href = `https://www.youtube.com/shorts/${HOOKS[0].id}`;
-  }
-
+  const last = $("#lastVideo");
+  last.innerHTML = cleanTitle(latest[0].title);
+  last.href = `https://www.youtube.com/shorts/${latest[0].id}`;
 }
 
 // "1,59 K" (texto de YouTube) -> 1590
@@ -314,7 +239,6 @@ function renderStats(data) {
   };
 
   if (data.channel?.totalViews) setText("#statViews", compact.format(data.channel.totalViews));
-  if (data.top?.[0]) setText("#statTop", compact.format(data.top[0].views));
 
   const followers = {
     youtube: parseCompact(data.channel?.subscribersText),
@@ -361,119 +285,6 @@ function setupModalClose(modal, onClose) {
     if (event.target === modal || event.target.closest("[data-close]")) modal.close();
   });
   modal.addEventListener("close", () => onClose?.());
-}
-
-/* ===== Partidas guardadas: carrusel horizontal con disquetes ===== */
-
-function setupSlots() {
-  const track = $("#slots");
-  const bar = $("#slotsBar");
-  if (!track) return;
-  const slots = $$(".slot", track);
-
-  // La tarjeta más cercana al borde izquierdo es la "partida cargada"
-  const setActive = () => {
-    const left = track.getBoundingClientRect().left;
-    let best = slots[0];
-    let bestDistance = Infinity;
-    slots.forEach((slot) => {
-      const distance = Math.abs(slot.getBoundingClientRect().left - left);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = slot;
-      }
-    });
-    slots.forEach((slot) => slot.classList.toggle("is-active", slot === best));
-  };
-
-  let ticking = false;
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const progress = max > 0 ? (track.scrollLeft + track.clientWidth) / track.scrollWidth : 1;
-    bar.style.width = `${Math.min(100, progress * 100)}%`;
-    setActive();
-    ticking = false;
-  };
-  const requestUpdate = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  };
-  track.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-  update();
-
-  const step = (dir) => {
-    const slot = slots[0];
-    const width = slot ? slot.getBoundingClientRect().width + 20 : 300;
-    track.scrollBy({ left: width * dir, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  $$(".slots-btn").forEach((button) => {
-    button.addEventListener("click", () => step(Number(button.dataset.dir)));
-  });
-
-  // Clic en una tarjeta: se "carga" esa partida. Clic en la activa: avanza a la siguiente.
-  const goTo = (slot) => {
-    const offset = slot.getBoundingClientRect().left - track.getBoundingClientRect().left - 6;
-    track.scrollBy({ left: offset, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  slots.forEach((slot, index) => {
-    slot.addEventListener("click", (event) => {
-      if (event.target.closest("a") || justDragged) return;
-      if (slot.classList.contains("is-active")) {
-        goTo(slots[(index + 1) % slots.length]);
-      } else {
-        goTo(slot);
-      }
-    });
-  });
-
-  track.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      step(event.key === "ArrowRight" ? 1 : -1);
-    }
-  });
-
-  // Arrastrar con el ratón
-  let startX = 0;
-  let startScroll = 0;
-  let dragging = false;
-  let moved = 0;
-  let justDragged = false;
-  track.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "mouse" || event.target.closest("a")) return;
-    dragging = true;
-    moved = 0;
-    startX = event.clientX;
-    startScroll = track.scrollLeft;
-  });
-  track.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    moved = Math.max(moved, Math.abs(event.clientX - startX));
-    // Solo es arrastre a partir de unos píxeles: así un clic normal llega a la tarjeta
-    if (moved <= 6) return;
-    if (!track.classList.contains("is-dragging")) {
-      track.classList.add("is-dragging");
-      track.setPointerCapture(event.pointerId);
-    }
-    track.scrollLeft = startScroll - (event.clientX - startX);
-  });
-  const stop = () => {
-    // Un arrastre no debe contar como clic en la tarjeta que hay debajo
-    if (moved > 6) {
-      justDragged = true;
-      window.setTimeout(() => { justDragged = false; }, 0);
-    }
-    moved = 0;
-    dragging = false;
-    track.classList.remove("is-dragging");
-  };
-  track.addEventListener("pointerup", stop);
-  track.addEventListener("pointercancel", stop);
 }
 
 /* ===== Copiar email ===== */
@@ -573,7 +384,7 @@ function setupSecretGame(debug) {
     if (!loading) {
       loading = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "centus-game.js?v=13";
+        script.src = "centus-game.js?v=14";
         script.onload = () => resolve(window.CentusGame);
         script.onerror = reject;
         document.head.append(script);
@@ -605,12 +416,11 @@ function setupSecretGame(debug) {
 
 function init() {
   $("#year").textContent = new Date().getFullYear();
-  setupHeader();
+  setupCapas();
+  setupParallax();
+  setupLod();
   setupThumbFallbacks();
-  setupXray();
-  setupHooks();
   setupVideoModal();
-  setupSlots();
   setupCopy();
   const debug = setupDebug();
   setupSecretGame(debug);

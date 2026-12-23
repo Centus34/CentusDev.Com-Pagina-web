@@ -18,8 +18,8 @@ const CHANNEL_ID = "UCvpACFi3Lidlauv1GoH4f8w";
 const HANDLE = "CentusDev";
 const TIKTOK = "centusdev";
 const INSTAGRAM = "centusdev";
-// Instagram y Beacons bloquean las lecturas automáticas: si falla, se usa este valor (Beacons: 3,4k, dic 2026). Actualízalo a mano.
-const INSTAGRAM_MANUAL_FOLLOWERS = 3400;
+// Instagram y Beacons bloquean las lecturas automáticas: si falla, se usa este valor (Beacons: 3,5k, dic 2026). Actualízalo a mano.
+const INSTAGRAM_MANUAL_FOLLOWERS = 3500;
 const SHORTS_FEED = `https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH${CHANNEL_ID.slice(2)}`;
 const CHANNEL_FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const LATEST_COUNT = 8;
