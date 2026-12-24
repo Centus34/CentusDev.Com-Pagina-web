@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-24T06:00:16.215Z",
+  "updatedAt": "2026-12-24T13:50:05.649Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 2003820,
+    "totalViews": 2003873,
     "subscribersText": "2,75 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1907,
-      "checkedAt": "2026-12-24T06:00:15.929Z"
+      "followers": 1909,
+      "checkedAt": "2026-12-24T13:50:04.741Z"
     },
     "instagram": {
       "followers": 3500,
       "manual": true,
-      "checkedAt": "2026-12-24T06:00:16.215Z"
+      "checkedAt": "2026-12-24T13:50:05.649Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
       "published": "2026-12-18T18:07:45+00:00",
-      "views": 24822,
+      "views": 24846,
       "description": "¿Lo conocías? 💥",
       "exact": true
     },
@@ -38,7 +38,7 @@
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
       "published": "2026-12-04T14:36:01+00:00",
-      "views": 4798,
+      "views": 4802,
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜",
       "exact": true
     },
@@ -46,7 +46,7 @@
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
       "published": "2026-11-28T15:39:19+00:00",
-      "views": 11304,
+      "views": 11305,
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾",
       "exact": true
     },
@@ -507,7 +507,7 @@
     "K5LzxIyBWWI": {
       "id": "K5LzxIyBWWI",
       "title": "HICE EL FRUIT NINJA EN 3D",
-      "views": 2676,
+      "views": 2677,
       "exact": true,
       "published": "2026-10-25T12:49:44+00:00",
       "description": "¿Que juego hago en 3D en el siguiente vídeo? 🤨"
@@ -523,7 +523,7 @@
     "LnQRnxUf7lg": {
       "id": "LnQRnxUf7lg",
       "title": "ESTOS PÁJAROS NO TIENEN IA",
-      "views": 2295,
+      "views": 2296,
       "exact": true,
       "published": "2026-10-30T12:04:40+00:00",
       "description": "¿EN QUÉ JUEGOS HABÉIS VISTO ESTA TÉCNICA? 🐦"
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23076,
+      "views": 23077,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -587,7 +587,7 @@
     "BQ0yiEOkUjE": {
       "id": "BQ0yiEOkUjE",
       "title": "ESTE CUADRO CAMBIA CUANDO TE ALEJAS",
-      "views": 11304,
+      "views": 11305,
       "exact": true,
       "published": "2026-11-28T15:39:19+00:00",
       "description": "¿Sabéis cuál es la desventaja de esta técnica? 💾"
@@ -595,8 +595,8 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4800,
-      "exact": false,
+      "views": 4802,
+      "exact": true,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
     },
@@ -611,7 +611,7 @@
     "pgLJOH1HylQ": {
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
-      "views": 24822,
+      "views": 24846,
       "exact": true,
       "published": "2026-12-18T18:07:45+00:00",
       "description": "¿Lo conocías? 💥"
