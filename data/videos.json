@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:54:37.472Z",
+  "updatedAt": "2026-12-24T06:00:16.215Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
@@ -8,13 +8,13 @@
   },
   "socials": {
     "tiktok": {
-      "followers": 1904,
-      "checkedAt": "2026-12-23T22:54:36.966Z"
+      "followers": 1907,
+      "checkedAt": "2026-12-24T06:00:15.929Z"
     },
     "instagram": {
       "followers": 3500,
       "manual": true,
-      "checkedAt": "2026-12-23T22:54:37.472Z"
+      "checkedAt": "2026-12-24T06:00:16.215Z"
     }
   },
   "latest": [
@@ -595,8 +595,8 @@
     "fpdu2QaADm4": {
       "id": "fpdu2QaADm4",
       "title": "SEGURO QUE ACTIVAS EL ANTIALIASING SIN SABER QUÉ ES",
-      "views": 4798,
-      "exact": true,
+      "views": 4800,
+      "exact": false,
       "published": "2026-12-04T14:36:01+00:00",
       "description": "Envíale este vídeo a tu amigo que activa cosas sin saber que son 😜"
     },
