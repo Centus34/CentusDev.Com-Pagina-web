@@ -34,7 +34,7 @@ const headers = {
 };
 
 async function getText(url, extraHeaders = {}) {
-  const response = await fetch(url, { headers: { ...headers, ...extraHeaders } });
+  const response = await fetch(url, { headers: { ...headers, ...extraHeaders }, signal: AbortSignal.timeout(20000) });
   if (!response.ok) {
     throw new Error(`${url} -> HTTP ${response.status}`);
   }
@@ -59,12 +59,12 @@ function pick(block, regex) {
 function parseFeed(xml) {
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, block]) => ({
     id: pick(block, /<yt:videoId>([^<]+)<\/yt:videoId>/),
-    title: pick(block, /<title>([^<]*)<\/title>/),
+    title: pick(block, /<title>([^<]*)<\/title>/).slice(0, 200),
     published: pick(block, /<published>([^<]+)<\/published>/),
     views: Number(pick(block, /<media:statistics views="(\d+)"/)) || 0,
     description: pick(block, /<media:description>([\s\S]*?)<\/media:description>/).split("\n")[0].slice(0, 160),
     exact: true
-  })).filter((video) => /^[\w-]{11}$/.test(video.id));
+  })).filter((video) => /^[\w-]{11}$/.test(video.id) && Number.isFinite(video.views) && Date.parse(video.published) <= Date.now());
 }
 
 // "562 mil visualizaciones" / "1,2 M de visualizaciones" / "92 visualizaciones" -> número aproximado
@@ -93,8 +93,8 @@ function parseShortsTab(html) {
 }
 
 function parseAbout(html) {
-  const views = (html.match(/"viewCountText":"([\d.,\s]+)\s*visualizaciones"/) || [])[1];
-  const subscribers = (html.match(/"subscriberCountText":"([^"]+)"/) || [])[1];
+  const views = (html.match(/"viewCountText":"([\d.,\s]{1,20})\s*visualizaciones"/) || [])[1];
+  const subscribers = (html.match(/"subscriberCountText":"([\d.,]+[^"<>]{0,30})"/) || [])[1];
   return {
     totalViews: views ? Number(views.replace(/[^\d]/g, "")) : null,
     subscribersText: subscribers ? subscribers.replace(/\s*suscriptores?/i, "").trim() : null
@@ -105,7 +105,7 @@ function parseAbout(html) {
 // automáticas: en ese caso se mantiene el último valor conocido.
 async function getTikTokFollowers() {
   const html = await getText(`https://www.tiktok.com/@${TIKTOK}`);
-  const match = html.match(/"followerCount":(\d+)/);
+  const match = html.match(/"followerCount":(\d{1,12})\b/);
   if (!match) throw new Error("TikTok: sin followerCount");
   return Number(match[1]);
 }

@@ -215,10 +215,10 @@ async function fetchJson(url) {
 
 async function loadVideos() {
   const data = await fetchJson(VIDEO_SOURCE);
-  const validId = (video) => /^[\w-]{11}$/.test(video.id);
-  data.latest = data.latest.filter(validId);
-  data.top = (data.top || []).filter(validId);
-  return data.latest.length ? data : FALLBACK_VIDEOS;
+  const valid = (video) => /^[\w-]{11}$/.test(video.id) && typeof video.title === "string" && video.title.length <= 200 && Number.isFinite(video.views);
+  data.latest = data.latest.filter(valid);
+  data.top = data.top.filter(valid);
+  return data.latest.length && data.top.length ? data : FALLBACK_VIDEOS;
 }
 
 function thumb(id) {
@@ -308,13 +308,13 @@ function renderStats(data) {
     if (element && value) element.textContent = value;
   };
 
-  if (data.channel?.totalViews) setText("#statViews", compact.format(data.channel.totalViews));
+  if (Number.isFinite(data.channel?.totalViews)) setText("#statViews", compact.format(data.channel.totalViews));
   if (data.top?.[0]) setText("#statTop", compact.format(data.top[0].views));
 
   const followers = {
     youtube: parseCompact(data.channel?.subscribersText),
-    tiktok: data.socials?.tiktok?.followers || 0,
-    instagram: data.socials?.instagram?.followers || 0
+    tiktok: Number(data.socials?.tiktok?.followers) || 0,
+    instagram: Number(data.socials?.instagram?.followers) || 0
   };
   if (followers.youtube) setText("#ytFollowers", compact.format(followers.youtube));
   if (followers.tiktok) setText("#ttFollowers", compact.format(followers.tiktok));
