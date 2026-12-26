@@ -529,6 +529,14 @@ main {
   white-space: nowrap;
 }
 
+.xray-label-1 { left: 32%; top: 1%; }
+.xray-label-2 { left: 27%; top: 62.5%; }
+.xray-label-3 { left: 1%; top: 8%; }
+.xray-label-4 { left: 63%; top: 76.5%; }
+.xray-label-5 { left: 80%; top: 26%; }
+
+.svg-sprite { position: absolute; }
+
 .xray-ring {
   position: absolute;
   left: var(--x);

@@ -6,11 +6,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 
 // Datos de vídeos: los genera scripts/update-videos.mjs (GitHub Actions, cada 6 h).
-// Se lee primero la copia de GitHub (siempre la más reciente) y la local como respaldo.
-const VIDEO_SOURCES = [
-  "https://raw.githubusercontent.com/Centus34/CentusDev.Com-Pagina-web/main/data/videos.json",
-  "data/videos.json"
-];
+const VIDEO_SOURCE = "data/videos.json";
 
 // Respaldo mínimo por si no se puede cargar ningún JSON (p. ej. abriendo el archivo en local).
 const FALLBACK_VIDEOS = {
@@ -218,12 +214,11 @@ async function fetchJson(url) {
 }
 
 async function loadVideos() {
-  const results = await Promise.allSettled(VIDEO_SOURCES.map(fetchJson));
-  const valid = results
-    .filter((result) => result.status === "fulfilled" && result.value?.latest?.length)
-    .map((result) => result.value)
-    .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
-  return valid[0] || FALLBACK_VIDEOS;
+  const data = await fetchJson(VIDEO_SOURCE);
+  const validId = (video) => /^[\w-]{11}$/.test(video.id);
+  data.latest = data.latest.filter(validId);
+  data.top = (data.top || []).filter(validId);
+  return data.latest.length ? data : FALLBACK_VIDEOS;
 }
 
 function thumb(id) {
@@ -256,7 +251,7 @@ function renderVideos(data) {
     return `
       <button class="video-card" type="button" data-video="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}" data-hitbox="Short ${index + 1}">
         <span class="video-card-thumb">
-          <img src="${thumb(video.id)}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
+          <img src="${escapeHtml(thumb(video.id))}" alt="" loading="${index < 3 ? "eager" : "lazy"}" data-fallback="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg">
           ${isNew ? '<span class="video-card-new">Nuevo</span>' : ""}
           <span class="video-card-play" aria-hidden="true">▶</span>
         </span>
@@ -337,7 +332,7 @@ function setupVideoModal() {
   const link = $("#videoModalLink");
 
   const open = (id, title) => {
-    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(title || "Vídeo de Centus Dev")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(title || "Vídeo de Centus Dev")}" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     link.href = `https://www.youtube.com/shorts/${encodeURIComponent(id)}`;
     if (typeof modal.showModal === "function") {
       modal.showModal();

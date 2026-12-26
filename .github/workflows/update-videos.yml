@@ -7,9 +7,7 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
+permissions: {}
 
 concurrency:
   group: update-videos
@@ -18,18 +16,22 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
 
       - name: Descargar datos de YouTube
         run: node scripts/update-videos.mjs
 
       - name: Guardar cambios
         id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- data/videos.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -39,6 +41,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/videos.json
           git commit -m "Actualizar vídeos recientes"
+          gh auth setup-git
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

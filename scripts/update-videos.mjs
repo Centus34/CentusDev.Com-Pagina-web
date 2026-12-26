@@ -64,7 +64,7 @@ function parseFeed(xml) {
     views: Number(pick(block, /<media:statistics views="(\d+)"/)) || 0,
     description: pick(block, /<media:description>([\s\S]*?)<\/media:description>/).split("\n")[0].slice(0, 160),
     exact: true
-  })).filter((video) => video.id);
+  })).filter((video) => /^[\w-]{11}$/.test(video.id));
 }
 
 // "562 mil visualizaciones" / "1,2 M de visualizaciones" / "92 visualizaciones" -> número aproximado
