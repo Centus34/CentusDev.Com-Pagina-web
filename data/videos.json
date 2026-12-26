@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-26T12:58:57.101Z",
+  "updatedAt": "2026-12-26T15:58:14.077Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 2004099,
+    "totalViews": 2004131,
     "subscribersText": "2,75 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1934,
-      "checkedAt": "2026-12-26T12:58:56.653Z"
+      "followers": 1937,
+      "checkedAt": "2026-12-26T15:58:13.819Z"
     },
     "instagram": {
       "followers": 3500,
       "manual": true,
-      "checkedAt": "2026-12-26T12:58:57.101Z"
+      "checkedAt": "2026-12-26T15:58:14.077Z"
     }
   },
   "latest": [
@@ -30,7 +30,7 @@
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
       "published": "2026-12-11T12:46:14+00:00",
-      "views": 10089,
+      "views": 10091,
       "description": "¿Conocías este truco? 😁",
       "exact": true
     },
@@ -603,7 +603,7 @@
     "YF8hAFzh6ZQ": {
       "id": "YF8hAFzh6ZQ",
       "title": "ESTAS LUCES SON UNA IMAGEN",
-      "views": 10089,
+      "views": 10091,
       "exact": true,
       "published": "2026-12-11T12:46:14+00:00",
       "description": "¿Conocías este truco? 😁"
