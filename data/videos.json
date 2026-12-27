@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T13:13:11.975Z",
+  "updatedAt": "2026-12-27T22:14:42.948Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 2004185,
+    "totalViews": 2004221,
     "subscribersText": "2,75 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1959,
-      "checkedAt": "2026-12-27T13:13:11.435Z"
+      "followers": 1967,
+      "checkedAt": "2026-12-27T22:14:42.696Z"
     },
     "instagram": {
       "followers": 3500,
       "manual": true,
-      "checkedAt": "2026-12-27T13:13:11.975Z"
+      "checkedAt": "2026-12-27T22:14:42.948Z"
     }
   },
   "latest": [
@@ -22,7 +22,7 @@
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
       "published": "2026-12-18T18:07:45+00:00",
-      "views": 24936,
+      "views": 24937,
       "description": "¿Lo conocías? 💥",
       "exact": true
     },
@@ -547,7 +547,7 @@
     "0xPrRHwxRh0": {
       "id": "0xPrRHwxRh0",
       "title": "LA NIEBLA DEL ZELDA ES IMPOSIBLE 😶‍🌫️",
-      "views": 23089,
+      "views": 23091,
       "exact": true,
       "published": "2026-11-11T14:10:27+00:00",
       "description": "¿Sabéis en qué más juegos se hace este truco? 😶‍🌫️"
@@ -611,7 +611,7 @@
     "pgLJOH1HylQ": {
       "id": "pgLJOH1HylQ",
       "title": "SI TE CHOCAN EN GTA NO ES TU CULPA 💥",
-      "views": 24936,
+      "views": 24937,
       "exact": true,
       "published": "2026-12-18T18:07:45+00:00",
       "description": "¿Lo conocías? 💥"
