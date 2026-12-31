@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-31T14:39:40.692Z",
+  "updatedAt": "2026-12-31T23:35:11.028Z",
   "channel": {
     "handle": "@CentusDev",
     "id": "UCvpACFi3Lidlauv1GoH4f8w",
-    "totalViews": 2004508,
+    "totalViews": 2004551,
     "subscribersText": "2,75 K"
   },
   "socials": {
     "tiktok": {
-      "followers": 1982,
-      "checkedAt": "2026-12-31T14:39:40.494Z"
+      "followers": 1983,
+      "checkedAt": "2026-12-31T23:35:10.680Z"
     },
     "instagram": {
       "followers": 3500,
       "manual": true,
-      "checkedAt": "2026-12-31T14:39:40.692Z"
+      "checkedAt": "2026-12-31T23:35:11.028Z"
     }
   },
   "latest": [
@@ -54,7 +54,7 @@
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
       "published": "2026-11-23T15:10:53+00:00",
-      "views": 14754,
+      "views": 14755,
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫",
       "exact": true
     },
@@ -579,7 +579,7 @@
     "aksNVOjsXbU": {
       "id": "aksNVOjsXbU",
       "title": "DESARROLLADOR EXPLICA CÓMO FUNCIONAN LOS NPCS DEL GTA 6",
-      "views": 14754,
+      "views": 14755,
       "exact": true,
       "published": "2026-11-23T15:10:53+00:00",
       "description": "¿Que es lo más loco que os ha pasado en GTA 6? 🔫"
